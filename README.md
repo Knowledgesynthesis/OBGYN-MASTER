@@ -1,66 +1,48 @@
-# OBGYN Master
+# OB/GYN Master
 
-An interactive, evidence-based educational platform for mastering obstetrics and gynecology topics.
+Obstetrics and gynecology from the first positive test to menopause, built for residents, students, midwives, nurses, and family, emergency and pediatric physicians. Every threshold, dose, criterion and rate was checked in December 2026 against the guideline, label, regulation or trial it comes from, and every fact on the site links to its source.
 
-## Features
+Live: https://obgyn-master.vercel.app
 
-- **Comprehensive Coverage**: Essential OB/GYN topics including ectopic pregnancy, preeclampsia, GDM, placental disorders, PPH, labor progression, and more
-- **Interactive Tools**: Clinical calculators and interactive learning modules
-- **Case-Based Learning**: Realistic clinical scenarios to apply your knowledge
-- **Self-Assessment**: MCQ questions with detailed rationales
-- **Mobile-First**: Responsive design optimized for learning on any device
-- **Offline Capable**: Progressive Web App with service worker support
-- **Dark Mode**: Eye-friendly theme options
+## What is in it
 
-## Topics Covered
+62 topics in 13 groups, 198 interactive tools, 430 board-style questions, 124 branching cases and 615 flashcards, over 1,065 sources.
 
-1. Ectopic Pregnancy - β-hCG interpretation and triage
-2. Preeclampsia & Eclampsia - Severity assessment and management
-3. Gestational Diabetes - OGTT interpretation
-4. Placental Disorders - Abruption vs Previa
-5. Intrahepatic Cholestasis of Pregnancy (ICP)
-6. Postpartum Hemorrhage - 4 Ts framework
-7. Early Pregnancy Loss - Classification and management
-8. Labor Progression - Normal vs abnormal patterns
-9. Gynecologic Emergencies - Ovarian torsion and PID
+- **Prenatal care**: normal laboratory ranges by week, a dating engine that decides which date wins, visits and vaccines, cell-free DNA with its real predictive value, and an exposure clock against organ windows.
+- **Early pregnancy**: hCG trends against the lowest normal rise, a schematic early scan, methotrexate planning, pregnancy loss, abortion care, and molar pregnancy with the FIGO score.
+- **Maternal disease**: a hypertension diagnosis engine, a severe-pressure drill, magnesium, diabetes, cholestasis, heart disease, clots, thyroid, epilepsy, and infections from mother to newborn.
+- **The fetus**: a fetal heart rate tracing generator with live NICHD categories and endless practice strips, a Doppler generator, growth, biophysical profile and twins.
+- **Preterm birth and hemorrhage**: the cervix by ultrasound, ruptured membranes, steroids, a delivery-timing engine, previa and accreta, abruption, and a minute-by-minute hemorrhage simulator.
+- **Labor and birth**: the cardinal movements, the labor curve, induction, operative and cesarean birth, shoulder dystocia and tears.
+- **After birth**: breastfeeding, mood disorders, fever and sepsis.
+- **Contraception**: eligibility by condition, missed pills, emergency contraception and long-acting methods.
+- **Bleeding, pain and infection**: the cycle, PALM-COEIN, fibroids, endometriosis, a wet mount bench, STIs, PID and torsion.
+- **Hormones and fertility**: amenorrhea, infertility and IVF, menopause with absolute risks.
+- **Children and adolescents**: puberty, duct anomalies, sex development and teenage bleeding.
+- **Screening and cancer**: cervix, uterus, ovary and breast.
+- **Pelvic floor, surgery and well care**: POP-Q, bladder simulation, the ureter, complications by day, and the well-woman visit.
 
-## Getting Started
-
-### Prerequisites
-
-- Node.js 16+ and npm
-
-### Installation
+## Running it
 
 ```bash
-# Install dependencies
 npm install
-
-# Run development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
+npm run dev      # http://localhost:5173
+npm run build    # type check, content check, then build
 ```
 
-## Tech Stack
+`npm run check` runs the content integrity check on its own: every fact, question and case carries a known source, no answer index is out of range, every tool key is placed on a topic, and every clinical formula reproduces its hand-worked value. The build fails if any of that is wrong.
 
-- React 18
-- TypeScript
-- Vite
-- Tailwind CSS
-- React Router
-- Zustand (state management)
-- Recharts (data visualization)
-- PWA support with workbox
+## How the content is organised
 
-## Educational Disclaimer
+```
+src/content/domains/*.ts    facts, questions, flashcards, cases and sources, by subject
+src/components/tools/*.tsx  the interactive tools, keyed by the ids topics refer to
+src/lib/clinical/*.ts       the pure functions behind them, each with self-tests
+scripts/check-content.ts    the integrity check run before every build
+```
 
-This application is for educational purposes only and uses synthetic data. It is NOT intended for clinical use. All clinical decisions must be made by qualified healthcare providers following current evidence-based guidelines and institutional protocols.
+Progress is kept in the browser only. The site works offline after the first visit.
 
-## License
+## What is not here
 
-Educational use only.
+An automatic safety check stopped three tools for polycystic ovary syndrome and three source look-ups while the site was being built; the Sources page names them. Items that could not be confirmed in full primary text are listed there too.
