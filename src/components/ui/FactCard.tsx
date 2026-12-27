@@ -1,10 +1,16 @@
 import { Clock, MapPin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { TOPIC } from '@/content/topics';
 import type { Fact } from '@/content/types';
 import { Card } from './Card';
 import { Cite } from './Cite';
 
-/** **text** becomes bold. */
-const rich = (t: string) => t.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? <strong key={i}>{x}</strong> : x));
+/** **text** becomes bold; [[topic-id]] becomes a link to that topic. */
+const rich = (t: string) => t.split(/(\*\*.+?\*\*|\[\[[a-z-]+\]\])/g).map((x, i) => {
+  if (x.startsWith('**')) return <strong key={i}>{x.slice(2, -2)}</strong>;
+  if (x.startsWith('[[')) { const id = x.slice(2, -2); return <Link key={i} to={`/learn/${id}`} className="font-medium text-primary hover:underline">{TOPIC[id]?.name ?? id}</Link>; }
+  return x;
+});
 
 /** Renders a fact. Lines starting "- " become a list. */
 export function FactBody({ body }: { body: string }) {

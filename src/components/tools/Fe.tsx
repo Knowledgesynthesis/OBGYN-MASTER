@@ -221,7 +221,7 @@ function FgrPlanner() {
     ['Birth', override ? (s.strip ? 'Now. A persistently abnormal tracing overrides every date.' : 'Now. Severe preeclampsia at 34 weeks or more is itself a reason to deliver.') : p.window ? (p.due ? 'Now: the window for this finding is open.' : `At ${p.window[0] === p.window[1] ? p.window[0] : `${p.window[0]} to ${p.window[1]}`} weeks if nothing changes.`) : 'By the usual obstetric indications.'],
     ['Place', s.ua === 'reversed' || override ? 'Hospital, where a newborn of this size can be treated.' : s.ua === 'absent' ? 'Admission is common once tests run more than three times a week.' : 'Outpatient.'],
     ['Doppler', p.doppler + '.'], ['Tracing', p.ctg + '.'],
-    ['Steroids', s.course ? (s.ga < 34 ? 'Course already given. A rescue course is covered in early-delivery.' : 'Course already given: no late preterm course.') : near && s.ga < 34 ? 'Give now: birth is expected before 34 weeks.' : near && s.ga < 37 ? 'Offer one late preterm course if birth is expected before 37+0 and there is no contraindication.' : 'Not yet: time them to a birth you expect within a week.'],
+    ['Steroids', s.course ? (s.ga < 34 ? 'Course already given. A rescue course is covered in Steroids, magnesium and when to deliver.' : 'Course already given: no late preterm course.') : near && s.ga < 34 ? 'Give now: birth is expected before 34 weeks.' : near && s.ga < 37 ? 'Offer one late preterm course if birth is expected before 37+0 and there is no contraindication.' : 'Not yet: time them to a birth you expect within a week.'],
     ['Magnesium', near && s.ga < 32 ? 'Give when birth is imminent: under 32 weeks it protects the brain.' : 'Not needed for the fetal brain at this point.'],
     ['Route', p.mode + '.'], ['Work-up', s.ga < 32 && p.fgr ? 'Detailed anatomy scan, offer microarray, CMV PCR if fluid is sampled.' : p.fgr ? 'Anatomy review. Microarray if there is a malformation or polyhydramnios.' : 'None for size.'],
   ];
@@ -447,7 +447,7 @@ const WORK: { n: string; y: number | null; when: 'Before birth' | 'At birth' | '
   { n: 'Genetic testing, microarray preferred', y: 11.9, when: 'At birth', all: true, clue: ['malf'], why: 'Microarray needs no living cells: 8.3% abnormal against 5.8% with karyotype.' },
   { n: 'Lupus anticoagulant, anticardiolipin, anti-beta2 glycoprotein I', y: 11.1, when: 'Later', clue: ['small', 'clot'], why: 'Placental disease or earlier clots point here. Repeat a positive result after 12 weeks.' },
   { n: 'HbA1c or glucose', y: 1.6, when: 'Later', clue: ['large'], why: 'Useful with a large baby or risk factors.' },
-  { n: 'Bile acids and liver tests', y: null, when: 'Before birth', clue: ['itch'], why: 'Cholestasis: see icp-liver-skin.' },
+  { n: 'Bile acids and liver tests', y: null, when: 'Before birth', clue: ['itch'], why: 'Cholestasis: see Cholestasis, liver and skin of pregnancy.' },
   { n: 'Parvovirus serology', y: 0.4, when: 'Later', clue: ['pale'], why: 'Anemia and hydrops without antibodies.' },
   { n: 'Syphilis serology', y: 0.2, when: 'Before birth', all: true, clue: ['pale'], why: 'Rarely the cause and always worth treating.' },
 ];

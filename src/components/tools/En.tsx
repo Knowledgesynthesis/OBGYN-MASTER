@@ -663,7 +663,7 @@ function PoiCheck() {
           </Plot>
           <p className="text-xs text-muted-foreground">Model curve: the direction is established, the exact percentages are not patient data.</p>
           {(r.met || r.early) && <>
-            <Item title={`Hormones: ${yrs} years to go`}>{r.met ? 'Estradiol 2 mg a day or more by mouth, or a patch of 100 mcg.' : 'Estradiol by patch or mouth, dose by symptoms and bone.'} {uterus ? 'Add a progestogen, more of it with higher estrogen: 200 mg progesterone 12 nights a month, or a daily regimen.' : 'No uterus, no progestogen.'}{age < 18 ? ' If puberty is not complete, start low and rise slowly with a specialist (puberty).' : ''}</Item>
+            <Item title={`Hormones: ${yrs} year${yrs === 1 ? "" : "s"} to go`}>{r.met ? 'Estradiol 2 mg a day or more by mouth, or a patch of 100 mcg.' : 'Estradiol by patch or mouth, dose by symptoms and bone.'} {uterus ? 'Add a progestogen, more of it with higher estrogen: 200 mg progesterone 12 nights a month, or a daily regimen.' : 'No uterus, no progestogen.'}{age < 18 ? ' If puberty is not complete, start low and rise slowly with a specialist (puberty).' : ''}</Item>
             <Item title="Tests for the cause and the damage"><Steps list={tests} /></Item>
             <Item title="Say this too">Her ovary may work now and then: contraception if she does not want a pregnancy. For a pregnancy, egg donation is the established way. Offer support, because this is a loss.</Item>
           </>}

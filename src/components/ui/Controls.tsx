@@ -1,3 +1,4 @@
+import { rangeFill } from '@/lib/range';
 import { cn } from '@/lib/utils';
 
 export function Slider({ label, value, min, max, step = 1, unit = '', onChange, hint, accent }: {
@@ -17,7 +18,7 @@ export function Slider({ label, value, min, max, step = 1, unit = '', onChange, 
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
         className="mt-1 w-full"
-        style={{ accentColor: accent }}
+        style={rangeFill(value, min, max, accent)}
         aria-label={label}
       />
       {hint && <span className="text-xs text-muted-foreground">{hint}</span>}

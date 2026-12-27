@@ -360,7 +360,7 @@ function SyphilisSerology() {
             {o.path.map((x, k) => <li key={x} className="flex items-center gap-2 text-sm"><span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-bold">{k + 1}</span>{x}</li>)}
           </ol>
           <Verdict tone={o.tone} title={o.stage}>{o.why}</Verdict>
-          <div className="rounded-xl border p-3"><Row k="Treatment">{o.rx}</Row><Row k="Follow-up">{o.follow}</Row>{i.preg && o.treat && <Row k="Baby">Treatment more than 4 weeks before birth, the right dose and the right drug decide how the newborn is evaluated: topic sti-pregnancy.</Row>}</div>
+          <div className="rounded-xl border p-3"><Row k="Treatment">{o.rx}</Row><Row k="Follow-up">{o.follow}</Row>{i.preg && o.treat && <Row k="Baby">Treatment more than 4 weeks before birth, the right dose and the right drug decide how the newborn is evaluated: Syphilis, HIV, hepatitis and herpes.</Row>}</div>
         </div>
       </div>
       <div className="mt-5 grid gap-4 border-t pt-4 lg:grid-cols-2">

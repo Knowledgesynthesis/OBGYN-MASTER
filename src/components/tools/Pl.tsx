@@ -407,7 +407,7 @@ const LATE_WHERE: Record<Late, string> = {
   abruption: 'Blood collects between placenta and wall. What shows on the pad is the part that found a way down.',
   previa: 'Blood comes from the bed of a placenta that covers the os, straight into the vagina. Little stays hidden.',
   vasa: 'A fetal vessel in the membranes has torn over the os. The blood is the baby\'s.',
-  rupture: 'The scar has opened. Blood goes into the abdomen, and the fetus may follow. See topic birth-emergencies.',
+  rupture: 'The scar has opened. Blood goes into the abdomen, and the fetus may follow. See Emergencies at delivery and tears.',
   show: 'A little blood with mucus from the opening cervix, or a cervical or vaginal lesion.',
 };
 function LateDrawing({ k, heavy }: { k: Late; heavy: boolean }) {

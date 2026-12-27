@@ -797,7 +797,7 @@ function PpHeadache() {
           </div>
         ))}
       </div>
-      <p className="mt-2 text-xs text-muted-foreground">Points are teaching weights. How to lower the pressure: topic severe-htn.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Points are teaching weights. How to lower the pressure: Severe preeclampsia, eclampsia and HELLP.</p>
       <Cite ids={['pp-hearher']} className="mt-2" />
     </Frame>
   );

@@ -329,7 +329,7 @@ const ICP: Topic = {
     },
     {
       title: 'HELLP, viral hepatitis, gallstones',
-      body: '- HELLP: hemolysis, platelets below 100, transaminases at least twice normal, mostly with hypertension; clotting stays normal until late. Taught in full under severe hypertension (topic severe-htn).\n- Viral hepatitis: any gestation, transaminases often above 500 to 1,000 U/L, exposure or travel. Send hepatitis A, B, C and E serology and think of herpes simplex when there is fever and no jaundice.\n- Gallstones: right upper quadrant pain after meals with a direct bilirubin rise; ultrasound settles it, and cholecystectomy is safe in any trimester when needed.\nHyperemesis can raise transaminases to a few hundred, always before 20 weeks.',
+      body: '- HELLP: hemolysis, platelets below 100, transaminases at least twice normal, mostly with hypertension; clotting stays normal until late. Taught in full under severe hypertension ([[severe-htn]]).\n- Viral hepatitis: any gestation, transaminases often above 500 to 1,000 U/L, exposure or travel. Send hepatitis A, B, C and E serology and think of herpes simplex when there is fever and no jaundice.\n- Gallstones: right upper quadrant pain after meals with a direct bilirubin rise; ultrasound settles it, and cholecystectomy is safe in any trimester when needed.\nHyperemesis can raise transaminases to a few hundred, always before 20 weeks.',
       src: ['md-aflp', 'md-hg'],
     },
     {

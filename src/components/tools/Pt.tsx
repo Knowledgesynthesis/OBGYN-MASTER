@@ -4,6 +4,7 @@ import { Eye, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Cite } from '@/components/ui/Cite';
 import { Segmented, Slider, Toggle, Verdict } from '@/components/ui/Controls';
+import { rangeFill } from '@/lib/range';
 import { Plot } from '@/components/ui/Plot';
 import { pathOf } from '@/lib/plot';
 import { cn } from '@/lib/utils';
@@ -37,7 +38,7 @@ function GaSlider({ label, value, min, max, onChange }: { label: string; value: 
   return (
     <label className="block text-sm">
       <span className="flex items-baseline justify-between"><span className="font-medium">{label}</span><span className="text-base font-semibold tabular-nums">{ga(value)} weeks</span></span>
-      <input type="range" min={min} max={max} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 w-full" aria-label={label} aria-valuetext={`${ga(value)} weeks`} />
+      <input type="range" style={rangeFill(value, min, max)} min={min} max={max} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 w-full" aria-label={label} aria-valuetext={`${ga(value)} weeks`} />
     </label>
   );
 }

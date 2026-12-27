@@ -348,7 +348,7 @@ function StartSwitch() {
           </Verdict>
           {!wait && (
             <div>
-              <div className="flex items-baseline justify-between text-sm"><b>{days ? `${days} days of condoms` : 'No backup needed'}</b><span className="text-xs text-muted-foreground">today is day 1</span></div>
+              <div className="flex items-baseline justify-between text-sm"><b>{days ? `${days} day${days === 1 ? '' : 's'} of condoms` : 'No backup needed'}</b><span className="text-xs text-muted-foreground">today is day 1</span></div>
               <div className="mt-1 grid grid-cols-10 gap-0.5">{Array.from({ length: 10 }, (_, i) => <div key={i} className="rounded py-2 text-center text-[11px] font-semibold text-white" style={{ background: i < days ? 'hsl(35 85% 38%)' : 'hsl(150 60% 30%)' }}>{i + 1}</div>)}</div>
               <p className="mt-1 text-xs text-muted-foreground">{waived ? 'With nearly full breastfeeding and no periods, pills need no backup.' : s.to === 'cu' ? 'Copper works from the moment it is in.' : `Rule for this method: no backup if started by day ${M.free}, otherwise ${M.backup} days.`}{birth && pill && !waived ? ' Under 21 days after birth, no backup.' : ''}{recent && pill ? ' If the pill starts on the day of the abortion itself, skip the backup.' : ''}</p>
             </div>

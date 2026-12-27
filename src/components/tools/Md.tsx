@@ -364,7 +364,7 @@ function IcpPlanner() {
 /* ═════════ 5. liver-sorter ═════════ */
 const LIVER: Record<LiverDx, { n: string; hue: number; act: string }> = {
   icp: { n: 'Cholestasis of pregnancy', hue: 45, act: 'Ursodeoxycholic acid for itch; bile acid level sets the delivery date.' },
-  hellp: { n: 'HELLP syndrome', hue: 350, act: 'Magnesium, blood pressure control, smear and LDH, deliver. See topic severe-htn.' },
+  hellp: { n: 'HELLP syndrome', hue: 350, act: 'Magnesium, blood pressure control, smear and LDH, deliver. See Severe preeclampsia, eclampsia and HELLP.' },
   aflp: { n: 'Acute fatty liver', hue: 25, act: 'Dextrose, plasma and cryoprecipitate, ICU, deliver. Test the newborn for LCHAD deficiency.' },
   viral: { n: 'Viral hepatitis', hue: 280, act: 'Hepatitis A, B, C, E and herpes simplex tests; start acyclovir if herpes is possible. Delivery does not treat it.' },
   hyperemesis: { n: 'Hyperemesis', hue: 150, act: 'Thiamine, saline with potassium, antiemetics. Liver tests settle with the vomiting.' },
@@ -885,7 +885,7 @@ function PlateletPath() {
               <Toggle label="Birth within about 2 weeks" on={near} onChange={setNear} />
             </div>
             <div className="space-y-2">
-              <Verdict tone={p.k === 'normal' || p.k === 'gest' ? 'ok' : p.k === 'pre' || treat ? 'stop' : 'warn'} title={N}>{p.why} {p.k === 'gest' ? 'Repeat every 4 weeks and after birth.' : p.k === 'pre' ? 'Send AST, creatinine, LDH and a smear now; see topic severe-htn.' : p.k === 'itp' ? 'Exclude HIV, hepatitis C, lupus, drugs and a clumped sample.' : ''}</Verdict>
+              <Verdict tone={p.k === 'normal' || p.k === 'gest' ? 'ok' : p.k === 'pre' || treat ? 'stop' : 'warn'} title={N}>{p.why} {p.k === 'gest' ? 'Repeat every 4 weeks and after birth.' : p.k === 'pre' ? 'Send AST, creatinine, LDH and a smear now; see Severe preeclampsia, eclampsia and HELLP.' : p.k === 'itp' ? 'Exclude HIV, hepatitis C, lupus, drugs and a clumped sample.' : ''}</Verdict>
               <div className="rounded-xl border p-3" aria-live="polite">
                 <Row k="Treatment">{p.k === 'itp' ? (treat ? 'Prednisone 10 to 20 mg a day, or IV immune globulin 1 g/kg when speed matters. Platelets only for bleeding or surgery.' : 'None now: no bleeding, count above 30.') : p.k === 'pre' ? 'Treat the disease: magnesium, blood pressure, delivery.' : 'None.'}</Row>
                 <Row k="Neuraxial">{c >= 70 ? 'Acceptable if stable, clotting normal, no anticoagulant.' : 'Below 70: usually not. Raise the count first, or plan IV analgesia.'}{p.k === 'pre' ? ' Repeat within hours: it can fall fast.' : ''}</Row>
