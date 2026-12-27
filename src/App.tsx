@@ -1,43 +1,49 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
-import Layout from './components/layout/Layout'
-import Home from './pages/Home'
-import Ectopic from './pages/Ectopic'
-import Preeclampsia from './pages/Preeclampsia'
-import GDM from './pages/GDM'
-import Placental from './pages/Placental'
-import Cholestasis from './pages/Cholestasis'
-import PPH from './pages/PPH'
-import Loss from './pages/Loss'
-import Labor from './pages/Labor'
-import GynEmergencies from './pages/GynEmergencies'
-import Cases from './pages/Cases'
-import Assessment from './pages/Assessment'
-import Glossary from './pages/Glossary'
-import Settings from './pages/Settings'
+import { lazy, Suspense } from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Shell } from '@/components/layout/Shell';
+import Home from '@/pages/Home';
 
-function App() {
+const Learn = lazy(() => import('@/pages/Learn'));
+const LearnTopic = lazy(() => import('@/pages/LearnTopic'));
+const Cases = lazy(() => import('@/pages/Cases'));
+const CasePage = lazy(() => import('@/pages/CasePage'));
+const Practice = lazy(() => import('@/pages/Practice'));
+const Flashcards = lazy(() => import('@/pages/Flashcards'));
+const Formulas = lazy(() => import('@/pages/Formulas'));
+const Sources = lazy(() => import('@/pages/Sources'));
+const NotFound = lazy(() => import('@/pages/NotFound'));
+
+const OLD: [string, string][] = [
+  ['/foundations', '/learn/abo'], ['/pretransfusion', '/learn/sample-id'], ['/components', '/learn/red-cells'], ['/compatibility', '/learn/abo'],
+  ['/reactions', '/learn/rx-workup'], ['/pediatrics', '/learn/neo-testing'], ['/apheresis', '/learn/aph-basics'], ['/donor', '/learn/donor-elig'],
+  ['/hemovigilance', '/learn/quality'], ['/tools/abo-compatibility', '/learn/abo'], ['/tools/antibody-screen', '/learn/screen-xm'],
+  ['/tools/reaction-classifier', '/learn/rx-workup'], ['/tools/product-selector', '/learn/modifications'], ['/assessment', '/practice'], ['/settings', '/sources'],
+];
+
+export default function App() {
   return (
-    <Router>
-      <Layout>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/ectopic" element={<Ectopic />} />
-          <Route path="/preeclampsia" element={<Preeclampsia />} />
-          <Route path="/gdm" element={<GDM />} />
-          <Route path="/placental" element={<Placental />} />
-          <Route path="/cholestasis" element={<Cholestasis />} />
-          <Route path="/pph" element={<PPH />} />
-          <Route path="/loss" element={<Loss />} />
-          <Route path="/labor" element={<Labor />} />
-          <Route path="/gyn-emergencies" element={<GynEmergencies />} />
-          <Route path="/cases" element={<Cases />} />
-          <Route path="/assessment" element={<Assessment />} />
-          <Route path="/glossary" element={<Glossary />} />
-          <Route path="/settings" element={<Settings />} />
-        </Routes>
-      </Layout>
-    </Router>
-  )
+    <BrowserRouter>
+      <Shell>
+        <Suspense fallback={<div className="py-20 text-center text-muted-foreground">Loading…</div>}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/learn" element={<Learn />} />
+            <Route path="/learn/:id" element={<LearnTopic />} />
+            <Route path="/cases" element={<Cases />} />
+            <Route path="/cases/:id" element={<CasePage />} />
+            <Route path="/practice" element={<Practice />} />
+            <Route path="/flashcards" element={<Flashcards />} />
+            <Route path="/formulas" element={<Formulas />} />
+            <Route path="/sources" element={<Sources />} />
+            {/* links from the first version of the app */}
+            {OLD.flatMap(([from, to]) => [
+              <Route key={from} path={from} element={<Navigate to={to} replace />} />,
+              <Route key={from + '/*'} path={from + '/*'} element={<Navigate to={to} replace />} />,
+            ])}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
+      </Shell>
+    </BrowserRouter>
+  );
 }
-
-export default App
