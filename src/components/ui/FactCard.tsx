@@ -3,18 +3,21 @@ import type { Fact } from '@/content/types';
 import { Card } from './Card';
 import { Cite } from './Cite';
 
+/** **text** becomes bold. */
+const rich = (t: string) => t.split(/\*\*(.+?)\*\*/g).map((x, i) => (i % 2 ? <strong key={i}>{x}</strong> : x));
+
 /** Renders a fact. Lines starting "- " become a list. */
 export function FactBody({ body }: { body: string }) {
   const lines = body.split('\n');
   const out: JSX.Element[] = [];
   let list: string[] = [];
   const flush = () => {
-    if (list.length) out.push(<ul key={`l${out.length}`} className="my-1 space-y-1">{list.map((l) => <li key={l} className="flex gap-2"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-current opacity-60" /><span>{l}</span></li>)}</ul>);
+    if (list.length) out.push(<ul key={`l${out.length}`} className="my-1 space-y-1">{list.map((l) => <li key={l} className="flex gap-2"><span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-current opacity-60" /><span>{rich(l)}</span></li>)}</ul>);
     list = [];
   };
   lines.forEach((l) => {
     if (l.startsWith('- ')) list.push(l.slice(2));
-    else { flush(); if (l.trim()) out.push(<p key={`p${out.length}`}>{l}</p>); }
+    else { flush(); if (l.trim()) out.push(<p key={`p${out.length}`}>{rich(l)}</p>); }
   });
   flush();
   return <div className="space-y-1 text-sm leading-relaxed">{out}</div>;
