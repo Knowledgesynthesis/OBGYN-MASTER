@@ -18,7 +18,7 @@ export default function Sources() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold">Sources and how they were checked</h1>
-        <p className="mt-1 text-muted-foreground">Thresholds, criteria, doses, storage rules, donor criteria, test performance and trial results were checked in December 2026 against the guideline, regulation, label, protocol or paper they come from: the Code of Federal Regulations and FDA guidance and product labels, the Circular of Information, the CDC haemovigilance protocol, AABB, ASH, ISTH, ICTMG, ASFA, ACOG, AAP, BSH, JPAC, ISBT and WHO documents, and the original trial or derivation paper for every number. AABB Standards, the Technical Manual, CAP checklists and CLSI documents are licensed, so they are described in our own words rather than reproduced, and every figure shown comes from an openly readable source. Every fact links to its source. An asterisk marks one of the {partial} sources read only as an abstract, a summary or a secondary quote.</p>
+        <p className="mt-1 text-muted-foreground">Definitions, thresholds, doses, screening intervals, test performance and trial results were checked in December 2026 against the guideline, label, regulation or paper they come from: ACOG, SMFM, CDC, USPSTF, FDA, WHO, FIGO, RCOG, NICE, ISUOG, ASRM, ESHRE, ASCCP, AAP and AUA documents and the original trials. Many ACOG bulletins are closed: their numbers were confirmed in their open summaries, in other societies&apos; open documents or in reviews that restate them, and are written here in our own words. Every fact links to its source. An asterisk marks one of the {partial} sources read only as an abstract, a summary or a secondary quote.</p>
       </div>
       <section className="rounded-2xl border border-amber-500/40 bg-amber-500/5 p-4">
         <h2 className="font-semibold">Not confirmed in full text</h2>
@@ -28,9 +28,10 @@ export default function Sources() {
         <h2 className="font-semibold">Not covered here</h2>
         <ul className="mt-2 space-y-1.5">
           {NOTES.map((n) => <li key={n.id}>{n.name}: guideline links only, on <Link to={`/learn/${n.id}`} className="font-medium text-primary hover:underline">its own page</Link>.</li>)}
-          <li>Drug-induced immune hemolysis: its mechanisms and its laboratory work-up are not taught here. An automatic safety check stopped that section while it was being written, and it was left out rather than written another way.</li>
-          <li>Blood group genotyping below the level of the predicted phenotype: the genotype reader shows the phenotype a report predicts and why it can disagree with serology, without the variant-by-variant allele table. A safety check stopped that part.</li>
-          <li>The diseases themselves: this site teaches what to transfuse, when, and what goes wrong. The management of leukemia, sickle cell crises, liver disease or trauma beyond the transfusion decision belongs to the clinical sites.</li>
+          <li>Three interactive tools for polycystic ovary syndrome: a diagnosis engine, an insulin and androgen loop, and a hirsutism score. An automatic safety check stopped them while they were being built, and they were left out rather than built another way. The topic itself, with its criteria, tests and treatment, is complete.</li>
+          <li>A published pharmacokinetic model of magnesium: a safety check stopped the reading of two papers, so the magnesium tool draws a simple model tied to the label and the guideline levels, and says so.</li>
+          <li>The FSH cut-off for ovarian insufficiency in the cycle panel reader, and a source for the 50% line between submucous and subserous fibroid types: a safety check stopped both look-ups. The first is taught under Amenorrhea, the second is given as general knowledge.</li>
+          <li>State law beyond Florida, and costs.</li>
           {Object.values(ELSEWHERE).map((e) => <li key={e.text}>{e.text} {e.links.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noreferrer" className="font-medium text-primary hover:underline">{l.label}</a>)}</li>)}
         </ul>
       </section>

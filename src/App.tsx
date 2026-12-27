@@ -14,10 +14,9 @@ const Sources = lazy(() => import('@/pages/Sources'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 
 const OLD: [string, string][] = [
-  ['/foundations', '/learn/abo'], ['/pretransfusion', '/learn/sample-id'], ['/components', '/learn/red-cells'], ['/compatibility', '/learn/abo'],
-  ['/reactions', '/learn/rx-workup'], ['/pediatrics', '/learn/neo-testing'], ['/apheresis', '/learn/aph-basics'], ['/donor', '/learn/donor-elig'],
-  ['/hemovigilance', '/learn/quality'], ['/tools/abo-compatibility', '/learn/abo'], ['/tools/antibody-screen', '/learn/screen-xm'],
-  ['/tools/reaction-classifier', '/learn/rx-workup'], ['/tools/product-selector', '/learn/modifications'], ['/assessment', '/practice'], ['/settings', '/sources'],
+  ['/ectopic', '/learn/ectopic'], ['/preeclampsia', '/learn/bp-pregnancy'], ['/gdm', '/learn/gdm'], ['/placental', '/learn/previa-pas'],
+  ['/cholestasis', '/learn/icp-liver-skin'], ['/pph', '/learn/pph'], ['/loss', '/learn/preg-loss'], ['/labor', '/learn/labor-progress'],
+  ['/gyn-emergencies', '/learn/acute-pelvis'], ['/assessment', '/practice'], ['/glossary', '/flashcards'], ['/settings', '/sources'],
 ];
 
 export default function App() {

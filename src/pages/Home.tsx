@@ -11,16 +11,16 @@ import { Ring } from '@/components/ui/Ring';
 import { TopicIcon } from '@/components/ui/TopicIcon';
 
 const CHANGED: string[] = [
-  'Lung injury and overload are no longer separated by blood pressure and natriuretic peptide. The 2019 definitions give TRALI type I and type II, and a TRALI/TACO category for the cases where the two cannot be told apart; overload is judged on three or more criteria within 12 hours of the end of the transfusion.',
-  'Red cell thresholds moved apart by population: 7 g/dL in most hospital patients, 7.5 in cardiac surgery, 8 in orthopedic surgery and cardiovascular disease, and 10 after myocardial infarction, where the 2023 and 2025 guidelines part company with the single number the old app taught.',
-  'Platelet thresholds are no longer one ladder. The 2025 guideline keeps 10 x 10^9/L for prophylaxis, allows a central line at 20, and advises against platelets for intracranial hemorrhage on antiplatelet drugs.',
-  'Delayed hemolysis runs from 24 hours to 28 days, not 3 to 14 days, and graft-versus-host disease from 2 days to 6 weeks. Surveillance stopped collecting both in 2026, but the definitions still decide what you call the case.',
-  'Donor rules were rewritten between 2020 and 2026: three months after a tattoo or a transfusion rather than a year, individual risk assessment in place of the old blanket questions, most variant CJD deferrals withdrawn, Zika testing withdrawn, and babesiosis a two-year deferral with licensed testing in part of the country.',
-  'A fatality is reported to the FDA as soon as possible with a written report inside 7 days. There is no 7-day report for a non-fatal serious event, which is where the old app had it.',
-  'Weak D types 1, 2, 3, 4.0 and 4.1 are managed as RhD positive once genotyping has named the type, which keeps immune globulin and D-negative units for the patients who need them.',
-  'Platelets are now protected against bacteria by large-volume delayed sampling, pathogen reduction or rapid testing, and may be stored cold for up to 14 days for actively bleeding patients.',
-  'Anti-CD38 drugs make every antibody screen positive for up to six months, so the baseline phenotype or genotype has to be drawn before the first dose.',
-  'Thrombotic thrombocytopenic purpura is no longer plasma exchange alone: steroids, caplacizumab and rituximab go with it, and congenital disease is treated with recombinant ADAMTS13 instead of exchange.',
+  'Pelvic inflammatory disease needs one sign, not three: uterine, adnexal or cervical motion tenderness in a patient at risk is enough to treat, and metronidazole is now part of the usual regimen. The old app asked for all three.',
+  'No sac on the scan is not an ectopic by itself. A normal pregnancy can stay invisible up to an hCG of about 3,500, and the smallest normal rise in 48 hours is 49, 40 or 33% depending on where the hCG starts.',
+  'Postpartum hemorrhage has new triggers. The US definition is 1,000 mL by any route or signs of hypovolemia; WHO, FIGO and ICM (2025) start treatment at 300 mL with an abnormal sign or at 500 mL.',
+  'The second stage is prolonged after more than 3 hours of pushing in a first birth and more than 2 in later ones. ACOG (2024) no longer adds an hour for an epidural, and arrest of dilation needs ruptured membranes.',
+  'Rh immune globulin is no longer routine before 12 weeks for bleeding, loss or abortion (ACOG 2024, ASRM 2026). From 12 weeks the usual rule stands.',
+  'Endometriosis can be treated on a clinical diagnosis: the 2026 ACOG guideline no longer waits for laparoscopy.',
+  'Bleeding after menopause: since April 2026 ACOG pairs ultrasound with biopsy for most women. A lining of 4 mm or less no longer settles it alone.',
+  'Fetal fibronectin left the market in September 2024 and injected 17-OHPC lost its approval in 2023. The short cervix is now found by ultrasound and treated with vaginal progesterone.',
+  'The FDA asked for the boxed warnings on heart disease, breast cancer and dementia to come off menopausal hormone therapy in November 2025. The evidence did not change, the wording did.',
+  'Contraception in 2025 and 2026: the etonogestrel implant is labeled for 5 years, a second copper IUD for 3, and the injection carries a meningioma warning.',
 ];
 
 export default function Home() {
@@ -37,7 +37,7 @@ export default function Home() {
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
             <h1 className="text-3xl font-bold tracking-tight">OB/GYN Master</h1>
-            <p className="mt-2 max-w-xl text-muted-foreground">Transfusion medicine from the donor to the bedside: build an ABO antigen sugar by sugar, read tube and gel reactions at every grade, work an 11-cell antibody panel with real rule-out logic, choose the unit a patient actually needs, set a threshold from the trial that produced it, run a massive transfusion minute by minute, tell overload from lung injury on the current criteria, work out an exchange volume for a newborn, and count vials of immune globulin off a drawn acid-elution field. Every number links to its source.</p>
+            <p className="mt-2 max-w-xl text-muted-foreground">Obstetrics and gynecology from the first positive test to menopause: date a pregnancy, plot two hCGs against the normal rise, generate a fetal heart rate tracing and name its category, turn a fetal head through the pelvis, run a hemorrhage minute by minute, close a placenta and watch the Dopplers change, stage a prolapse, read a wet mount, build an ovarian mass and score it, and match a contraceptive to the person in front of you. Every fact links to its source.</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link to={`/learn/${next.id}`} className="inline-flex items-center gap-1 rounded-xl bg-primary px-4 py-2 font-medium text-primary-foreground">{overall > 0 ? 'Continue' : 'Start'}: {next.name} <ArrowRight className="h-4 w-4" /></Link>
               <Link to="/practice" className="inline-flex items-center gap-1 rounded-xl border px-4 py-2 font-medium">Quiz me</Link>

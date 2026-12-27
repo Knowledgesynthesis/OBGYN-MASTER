@@ -3,84 +3,12 @@ import type { SelfTest } from './types';
 export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, Number.isFinite(v) ? v : a));
 export const round = (v: number, d = 0) => Math.round(v * 10 ** d) / 10 ** d;
 
-/* ───────────── PCOS ───────────── */
 /** Total testosterone ng/dL to nmol/L */
 export const tNmol = (ngdl: number) => ngdl * 0.0347;
 /** Free androgen index = 100 x total testosterone (nmol/L) / SHBG (nmol/L) */
 export const fai = (tNgdl: number, shbg: number) => (100 * tNmol(tNgdl)) / Math.max(1, shbg);
 /** Example laboratory upper limits. Every laboratory has its own. */
 export const LAB = { t: 48, fai: 5, tsh: 4.5, prl: 20, ohp: 200 };
-
-export function cycleRule(yrs: number, len: number) {
-  if (yrs < 1) return { irregular: false, rule: 'First year after the first period: irregular cycles are normal and do not count.' };
-  if (yrs < 3) return { irregular: len < 21 || len > 45, rule: '1 to under 3 years after the first period: irregular means under 21 or over 45 days.' };
-  return { irregular: len < 21 || len > 35, rule: '3 years after the first period onward: irregular means under 21 or over 35 days, or fewer than 8 cycles a year.' };
-}
-export interface PcosIn {
-  yrs: number; len: number; mfg: number; cut: number; t: number; shbg: number;
-  us: 'none' | 'normal' | 'pcom'; amh: 'none' | 'normal' | 'high'; tsh: number; prl: number; ohp: number; preg: boolean; rapid: boolean;
-}
-export type PcosOut = {
-  teen: boolean; od: boolean; clin: boolean; bio: boolean; ha: boolean; morph: boolean; morphUsable: boolean; count: number; rule: string; faiV: number;
-  exclude: { l: string; why: string }[]; verdict: 'stop' | 'pcos' | 'risk' | 'need' | 'no'; phenotype: string; next: string[];
-};
-export function pcos(i: PcosIn): PcosOut {
-  const teen = i.yrs < 8;
-  const { irregular: od, rule } = cycleRule(i.yrs, i.len);
-  const faiV = fai(i.t, i.shbg);
-  const clin = i.mfg >= i.cut;
-  const bio = i.t > LAB.t || faiV > LAB.fai;
-  const ha = clin || bio;
-  const morphUsable = !teen;
-  const morph = morphUsable && (i.us === 'pcom' || i.amh === 'high');
-  const count = Number(od) + Number(ha) + Number(morph);
-  const exclude: PcosOut['exclude'] = [];
-  if (i.preg) exclude.push({ l: 'Pregnancy', why: 'the test is positive, and pregnancy explains the missing period' });
-  if (i.rapid) exclude.push({ l: 'Androgen-secreting tumor', why: 'onset within months or a deepening voice needs adrenal and ovarian imaging now' });
-  if (i.ohp > LAB.ohp) exclude.push({ l: 'Nonclassic congenital adrenal hyperplasia', why: i.ohp > 1000 ? '17-hydroxyprogesterone over 1000 ng/dL makes the diagnosis' : '17-hydroxyprogesterone over 200 ng/dL needs an ACTH stimulation test' });
-  if (i.tsh > LAB.tsh) exclude.push({ l: 'Hypothyroidism', why: 'TSH is above range: treat it, then look at the cycle again' });
-  if (i.prl > 40) exclude.push({ l: 'Hyperprolactinemia', why: 'prolactin is clearly high: check drugs, TSH and kidney function, then image the pituitary' });
-  else if (i.prl > LAB.prl) exclude.push({ l: 'Prolactin 20 to 40 ng/mL', why: 'repeat it rested, and look for macroprolactin if it stays up' });
-  const next: string[] = [];
-  let verdict: PcosOut['verdict'];
-  if (exclude.length) { verdict = 'stop'; exclude.forEach((e) => next.push(`${e.l}: ${e.why}.`)); }
-  else if (teen) {
-    if (od && ha) verdict = 'pcos';
-    else if (od || ha) { verdict = 'risk'; next.push('Call it increased risk of PCOS, treat what bothers her, and reassess by 8 years after the first period.'); }
-    else verdict = 'no';
-    if (i.us !== 'none' || i.amh !== 'none') next.push('Ignore the ultrasound and the AMH: neither counts within 8 years of the first period.');
-  } else if (count >= 2) verdict = 'pcos';
-  else if (count === 1 && !morph && i.us === 'none' && i.amh === 'none') { verdict = 'need'; next.push('One of three so far. Get an ultrasound or an AMH, not both.'); }
-  else verdict = 'no';
-  if (verdict === 'pcos') {
-    if (od && ha && i.us === 'none' && i.amh === 'none' && !teen) next.push('No ultrasound or AMH is needed: irregular cycles plus androgen excess is enough.');
-    next.push('75 g oral glucose tolerance test, lipids, blood pressure and weight, whatever the BMI.');
-    next.push('Screen for depression, anxiety and symptoms of sleep apnea.');
-    if (i.len > 90) next.push('Gaps over 90 days: protect the lining with a pill or a cyclic progestin.');
-  }
-  if (verdict === 'no') next.push(count === 1 ? 'One criterion alone is not PCOS. Follow her and treat the finding she has.' : 'No criterion is met.');
-  const phenotype = verdict !== 'pcos' ? '' : od && ha && morph ? 'A: all three' : od && ha ? 'B: androgen excess and irregular cycles' : ha && morph ? 'C: ovulatory PCOS' : 'D: no androgen excess';
-  return { teen, od, clin, bio, ha, morph, morphUsable, count, rule, faiV, exclude, verdict, phenotype, next };
-}
-
-export interface LoopIn { ir: number; weight: boolean; metformin: boolean; pill: boolean; spiro: boolean; letrozole: boolean }
-/** Teaching model of the insulin, LH and androgen loop. 100 = no PCOS. Relative size only. */
-export function loop(i: LoopIn) {
-  const insulin = 100 + clamp(i.ir, 0, 100) * (1 - (i.weight ? 0.35 : 0) - (i.metformin ? 0.25 : 0));
-  let andro = 150; let lh = 130; let shbg = 70;
-  for (let k = 0; k < 80; k++) {
-    lh = i.pill ? 35 : 118 + 0.12 * (andro - 100);
-    andro = clamp(100 + 0.55 * (insulin - 100) + 0.75 * (lh - 100) + 12, 30, 260);
-    shbg = clamp(100 - 0.4 * (insulin - 100) - 0.12 * (andro - 100) + (i.pill ? 120 : 0), 20, 260);
-  }
-  const free = clamp((100 * andro) / shbg, 10, 500);
-  const skin = clamp(free * (i.spiro ? 0.5 : 1), 5, 500);
-  const fsh = i.pill ? 30 : i.letrozole ? 145 : 92;
-  const drive = i.pill ? 0 : clamp(fsh - 0.9 * (andro - 100) - 20, 0, 100);
-  return { insulin: round(insulin), lh: round(lh), andro: round(andro), shbg: round(shbg), free: round(free), skin: round(skin), fsh, ovulation: round(drive) };
-}
-export const AREAS = ['Upper lip', 'Chin', 'Chest', 'Upper abdomen', 'Lower abdomen', 'Upper arms', 'Thighs', 'Upper back', 'Lower back'];
-export const mfgSum = (s: number[]) => s.reduce((a, b) => a + clamp(b, 0, 4), 0);
 
 /* ───────────── Amenorrhea ───────────── */
 export interface AmenIn { primary: boolean; breasts: boolean; uterus: boolean; hcg: boolean; tsh: number; prl: number; fsh: number; e2: number; androgen: boolean; scraped: boolean; bleed: 'none' | 'yes' | 'noP' | 'noEP' }
@@ -276,8 +204,4 @@ export const TESTS: SelfTest[] = [
   ['PRESTO fit returns 12-cycle value at 37 to 39', nextMonths(5, 0, 12), 67.4, 0.8],
   ['PRESTO 40 to 45, 12 cycles', nextMonths(6, 0, 12), 55.5, 1e-6],
   ['IVF 10 eggs under 35: blastocysts', funnel(10, 0).blast, 4, 0.05],
-  ['mFG sum of 1,2,0,1,1,0,2,0,0', mfgSum([1, 2, 0, 1, 1, 0, 2, 0, 0]), 7, 0],
-  ['cycle of 40 days at 2 years is regular', Number(cycleRule(2, 40).irregular), 0, 0],
-  ['cycle of 40 days at 4 years is irregular', Number(cycleRule(4, 40).irregular), 1, 0],
-  ['adult with cycles 60 d and mFG 9 meets two', pcos({ yrs: 12, len: 60, mfg: 9, cut: 6, t: 40, shbg: 60, us: 'none', amh: 'none', tsh: 2, prl: 10, ohp: 60, preg: false, rapid: false }).count, 2, 0],
 ];

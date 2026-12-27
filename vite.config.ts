@@ -11,11 +11,11 @@ export default defineConfig({
       injectRegister: null, // registered in UpdateBanner via useRegisterSW
       includeAssets: ['icon.svg'],
       manifest: {
-        name: 'Transfusion Master',
-        short_name: 'Transfusion',
-        description: 'Transfusion medicine from the donor to the bedside: blood groups and antibodies, pretransfusion testing and antibody panels, products and modifications, thresholds from the trials, massive transfusion, reactions, newborns and children, pregnancy, special patients, apheresis, and donor and quality systems. Interactive and checked against primary sources.',
-        theme_color: '#9f1239',
-        background_color: '#1c0a10',
+        name: 'OB/GYN Master',
+        short_name: 'OB/GYN',
+        description: 'Obstetrics and gynecology from the first positive test to menopause, with interactive engines, generated tracings, cases and questions. Checked against primary sources.',
+        theme_color: '#a21b71',
+        background_color: '#1a0814',
         display: 'standalone',
         start_url: '/',
         icons: [
