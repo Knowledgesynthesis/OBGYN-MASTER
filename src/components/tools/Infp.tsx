@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { useState, type ReactElement, type ReactNode } from 'react';
 import { Segmented, Slider, Toggle, Verdict } from '@/components/ui/Controls';
+import { rangeFill } from '@/lib/range';
 import { Plot } from '@/components/ui/Plot';
 import { pathOf } from '@/lib/plot';
 import { cn } from '@/lib/utils';
@@ -41,7 +42,7 @@ function Step({ label, shown, value, min, max, onChange, hint }: { label: string
   return (
     <label className="block">
       <span className="flex items-baseline justify-between gap-2 text-sm"><span className="font-medium">{label}</span><span className="text-base font-semibold tabular-nums">{shown}</span></span>
-      <input type="range" min={min} max={max} step={1} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 w-full" aria-label={label} aria-valuetext={shown} />
+      <input type="range" style={rangeFill(value, min, max)} min={min} max={max} step={1} value={value} onChange={(e) => onChange(Number(e.target.value))} className="mt-1 w-full" aria-label={label} aria-valuetext={shown} />
       {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
     </label>
   );

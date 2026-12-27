@@ -3,6 +3,7 @@ import { useMemo, useState, type ReactElement, type ReactNode } from 'react';
 import { RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Segmented, Slider, Toggle, Verdict } from '@/components/ui/Controls';
+import { rangeFill } from '@/lib/range';
 import { Plot, type Scale } from '@/components/ui/Plot';
 import { pathOf } from '@/lib/plot';
 import { cn } from '@/lib/utils';
@@ -42,7 +43,7 @@ function LogSlider({ label, value, min, max, unit, onChange }: { label: string; 
         <span className="font-medium">{label}</span>
         <span className="text-base font-semibold tabular-nums">{comma(value)} <span className="text-xs font-normal text-muted-foreground">{unit}</span></span>
       </span>
-      <input type="range" min={0} max={200} step={1} value={Math.round(clamp(pos, 0, 200))} aria-label={label} aria-valuetext={`${comma(value)} ${unit}`}
+      <input type="range" style={rangeFill(pos, 0, 200)} min={0} max={200} step={1} value={Math.round(clamp(pos, 0, 200))} aria-label={label} aria-valuetext={`${comma(value)} ${unit}`}
         onChange={(e) => onChange(clamp(snap(min * (max / min) ** (Number(e.target.value) / 200)), min, max))} className="mt-1 w-full" />
     </label>
   );

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointer, ty
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Eye, Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Segmented, Slider, Toggle, Verdict } from '@/components/ui/Controls';
+import { rangeFill } from '@/lib/range';
 import { Plot } from '@/components/ui/Plot';
 import { pathOf } from '@/lib/plot';
 import { cn } from '@/lib/utils';
@@ -196,7 +197,7 @@ function CardinalLab() {
   const pres = PRESENT.find((x) => x.id === pr) ?? PRESENT[0];
   const go = (k: number) => { setRun(false); setP(clamp(k, 0, max)); };
   return (
-    <Frame id="cardinal-3d" title="Birth canal simulator" sub="Move the head through the pelvis. Left: from the side. Right: what the examining hand meets from below." src={['lb-glowmech', 'lb-facebrow']}>
+    <Frame id="cardinal-3d" title="Birth canal simulator" sub="Move the head through the pelvis. One view is from the side, the other is what the examining hand meets from below." src={['lb-glowmech', 'lb-facebrow']}>
       <div className="grid gap-3 sm:grid-cols-[3fr_2fr]">
         <div className="min-w-0"><PelvisSide station={s} deg={deg} flex={flex} ext={ext} label={`Pelvis in side section, head at ${M.name.toLowerCase()}, station about ${sgn(Math.round(clamp(s, -5, 5)))}`} /></div>
         <div className="min-w-0">
@@ -210,7 +211,7 @@ function CardinalLab() {
         <Button variant="outline" onClick={() => go(Math.ceil(p) - 1)} disabled={p <= 0} aria-label="Previous movement"><ArrowLeft className="h-4 w-4" /></Button>
         <Button onClick={() => { if (p >= max) setP(0); setRun(!run); }}>{run ? <><Pause className="h-4 w-4" /> Pause</> : <><Play className="h-4 w-4" /> Play</>}</Button>
         <Button variant="outline" onClick={() => go(Math.floor(p) + 1)} disabled={p >= max} aria-label="Next movement"><ArrowRight className="h-4 w-4" /></Button>
-        <input type="range" min={0} max={max} step={0.05} value={p} onChange={(e) => go(Number(e.target.value))} className="min-w-0 flex-1" aria-label="Progress through the canal" />
+        <input type="range" style={rangeFill(p, 0, max)} min={0} max={max} step={0.05} value={p} onChange={(e) => go(Number(e.target.value))} className="min-w-0 flex-1" aria-label="Progress through the canal" />
       </div>
       <div className="mt-2 flex flex-wrap gap-1">
         {MOVES.map((m, k) => <button key={m.id} type="button" onClick={() => go(k)} aria-pressed={M.id === m.id} className={cn('rounded-full border px-2 py-0.5 text-xs', M.id === m.id ? 'border-primary bg-primary/10 font-semibold' : 'hover:bg-muted')}>{m.name}</button>)}

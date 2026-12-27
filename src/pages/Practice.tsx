@@ -1,3 +1,4 @@
+import { rangeFill } from '@/lib/range';
 import { useMemo, useState } from 'react';
 import { QUESTIONS } from '@/content/questions';
 import { TOPICS } from '@/content/topics';
@@ -64,7 +65,7 @@ export default function Practice() {
       </div>
       <label className="flex items-center gap-3 text-sm">
         Questions
-        <input type="range" min={5} max={Math.max(5, Math.min(30, pool.length))} value={Math.min(n, Math.max(5, pool.length))} onChange={(e) => setN(Number(e.target.value))} aria-label="Number of questions" />
+        <input type="range" style={rangeFill(Math.min(n, Math.max(5, pool.length)), 5, Math.max(5, Math.min(30, pool.length)))} min={5} max={Math.max(5, Math.min(30, pool.length))} value={Math.min(n, Math.max(5, pool.length))} onChange={(e) => setN(Number(e.target.value))} aria-label="Number of questions" />
         <b className="tabular-nums">{Math.min(n, pool.length)}</b>
       </label>
       <Button disabled={!pool.length} onClick={() => { setSet(shuffle(pool).slice(0, n)); setRun((r) => r + 1); }}>

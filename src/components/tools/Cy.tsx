@@ -148,7 +148,7 @@ function FertileTool() {
   const c = chances[day - 1] ?? 0;
   const known = lo === hi;
   return (
-    <Frame id="fertile-window" title="Fertile window" sub="Enter her shortest and longest cycle. Every cell shows the chance of conception from intercourse on that day alone." src={['cy-wilcox95', 'cy-wilcox00', 'cy-asrmnat', 'cy-bull']}>
+    <Frame id="fertile-window" title="Fertile window" sub="Enter her shortest and longest cycle. Every cell shows the chance of conception from intercourse on that day alone." src={['cy-wilcox95', 'cy-ecreview', 'cy-wilcox00', 'cy-asrmnat', 'cy-bull']}>
       <Presets items={[{ l: 'Regular 28', v: [28, 28, 14] }, { l: '26 to 32', v: [26, 32, 14] }, { l: 'Long 34 to 38', v: [34, 38, 14] }, { l: 'Short luteal phase', v: [26, 28, 10] }]} onPick={([a, b, l]) => { setMin(a); setMax(b); setLut(l); setPick(b - l); }} />
       <div className="grid gap-3 sm:grid-cols-3">
         <Slider label="Shortest cycle" value={min} min={21} max={42} unit=" d" onChange={(v) => { setMin(v); if (v > max) setMax(v); }} />
@@ -174,7 +174,7 @@ function FertileTool() {
         Ovulation = cycle length minus {lut}. Window = the five days before it plus the day itself.{' '}
         {known ? 'Even with a perfect 28-day cycle ovulation fell exactly 14 days before menses in only 10%.' : `Her cycles vary by ${hi - lo} days, so the chance of each day is averaged over every length from ${lo} to ${hi}.`} To conceive: intercourse every 1 to 2 days across the window. To avoid pregnancy, a calendar is not enough: every day from 6 to 21 had at least a 10% chance of being fertile.
       </Verdict></div>
-      <p className="mt-2 text-xs text-muted-foreground">Bars for day -5 and day 0 are confirmed in the paper&apos;s abstract; the four between are quoted from memory of its text.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Bars are the observed share conceiving, by hCG test, after intercourse on that single day; few cycles stand behind each bar, so the dip at day -3 may be chance. The 1995 paper&apos;s own estimate rises from 10% five days before to 33% on the day.</p>
     </Frame>
   );
 }

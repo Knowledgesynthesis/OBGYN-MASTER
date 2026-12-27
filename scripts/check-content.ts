@@ -43,7 +43,7 @@ for (const t of TOPICS) {
   for (const k of t.tools) { usedTools.add(k); if (!toolKeys.has(k)) fail(`topic ${t.id} unknown tool ${k}`); }
   if (!t.tools.length) fail(`topic ${t.id} has no tools`);
   if (!t.facts.length || !t.traps.length || !t.bigIdeas.length) fail(`topic ${t.id} missing facts, traps or ideas`);
-  t.facts.forEach((f, i) => refs(`topic ${t.id} fact ${i + 1}`, f.src));
+  t.facts.forEach((f, i) => { refs(`topic ${t.id} fact ${i + 1}`, f.src); for (const m of f.body.matchAll(/\[\[([a-z-]+)\]\]/g)) if (!TOPICS.some((x) => x.id === m[1])) fail(`topic ${t.id} fact ${i + 1}: unknown link ${m[1]}`); });
 }
 
 const qIds = new Set<string>();

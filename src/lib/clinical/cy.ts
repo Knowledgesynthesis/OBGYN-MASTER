@@ -82,8 +82,8 @@ export function phaseOf(d: number, len: number, mode: Mode): string {
 }
 
 /* ───────────── fertile window ───────────── */
-/** Chance of conception from intercourse on day k relative to ovulation (Wilcox 1995). */
-export const WILCOX: Record<number, number> = { [-5]: 0.1, [-4]: 0.16, [-3]: 0.14, [-2]: 0.27, [-1]: 0.31, 0: 0.33 };
+/** Observed chance of conception, by hCG, from intercourse only on day k relative to ovulation (Wilcox 1995 and 1998, Table I of PMC4447791). */
+export const WILCOX: Record<number, number> = { [-5]: 0.08, [-4]: 0.17, [-3]: 0.08, [-2]: 0.36, [-1]: 0.34, 0: 0.36 };
 export function fertileWindow(min: number, max: number, luteal = LUTEAL) {
   const lo = Math.min(min, max); const hi = Math.max(min, max);
   return { ovFirst: lo - luteal, ovLast: hi - luteal, first: Math.max(1, lo - luteal - 5), last: hi - luteal };
@@ -324,8 +324,8 @@ export const TESTS: SelfTest[] = [
   ['PBAC 3 light pads, 6 moderate, 4 full, 2 large clots', pbacScore({ padLight: 3, padMod: 6, padFull: 4, clotLarge: 2 }), 123, 0],
   ['fertile window first day, cycles 26 to 32', fertileWindow(26, 32).first, 7, 0],
   ['fertile window last day, cycles 26 to 32', fertileWindow(26, 32).last, 18, 0],
-  ['day chance on ovulation day of a fixed 28-day cycle', dayChance(14, 28, 28), 0.33, 1e-9],
-  ['day chance day 13 averaged over 27 and 28', dayChance(13, 27, 28), 0.32, 1e-9],
+  ['day chance on ovulation day of a fixed 28-day cycle', dayChance(14, 28, 28), 0.36, 1e-9],
+  ['day chance day 13 averaged over 27 and 28', dayChance(13, 27, 28), 0.35, 1e-9],
   ['NNT to keep one more on treatment, ECLIPSE 64 vs 38%', nnt(0.64, 0.38), 3.846, 0.01],
   ['percent loss reduction 172 to 106 mL', lossPct(172, 106), 38.37, 0.01],
   ['NNT laparoscopy stage I-II', nnt(0.307, 0.177), 7.69, 0.01],

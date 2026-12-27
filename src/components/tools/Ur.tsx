@@ -4,6 +4,7 @@ import { Pause, Play, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Cite } from '@/components/ui/Cite';
 import { Segmented, Slider, Toggle, Verdict } from '@/components/ui/Controls';
+import { rangeFill } from '@/lib/range';
 import { Plot } from '@/components/ui/Plot';
 import { pathOf } from '@/lib/plot';
 import { cn } from '@/lib/utils';
@@ -358,7 +359,7 @@ const UOPS: { k: string; l: string; risk: string[]; note: string }[] = [
   { k: 'bso', l: 'Removal of tube and ovary', risk: ['brim', 'fossa'], note: 'The seal on the IP ligament is the moment of danger.' },
   { k: 'endo', l: 'Endometriosis excision', risk: ['fossa', 'artery'], note: 'Scar pulls the ureter inward, toward the cervix.' },
   { k: 'usls', l: 'Uterosacral suspension', risk: ['cuff', 'fossa'], note: 'The stitch does not cut the ureter: it kinks it. Always look for jets.' },
-  { k: 'bleed', l: 'Emergency hysterectomy after birth', risk: ['artery', 'cuff', 'trigone'], note: 'Blood hides the plane, and the lower segment is wide and soft. See topic pph.' },
+  { k: 'bleed', l: 'Emergency hysterectomy after birth', risk: ['artery', 'cuff', 'trigone'], note: 'Blood hides the plane, and the lower segment is wide and soft. See Postpartum hemorrhage.' },
 ];
 const UQUIZ: { q: string; a: string; why: string }[] = [
   { q: 'Left ovary removed for a cyst. On day 5: left flank pain and a dilated ureter down to the pelvic inlet.', a: 'brim', why: 'Blocked at the inlet means the IP ligament seal caught it.' },
@@ -648,7 +649,7 @@ function LastTest({ label, value, max, onChange }: { label: string; value: numbe
   return (
     <div>
       <div className="flex items-baseline justify-between text-sm"><span className="font-medium">{label}</span><span className="font-semibold tabular-nums">{yrs(value)}</span></div>
-      <input type="range" aria-label={label} aria-valuetext={yrs(value)} min={0} max={max + 1} value={value >= NEVER ? max + 1 : value} onChange={(e) => { const n = Number(e.target.value); onChange(n > max ? NEVER : n); }} className="mt-1 w-full" />
+      <input type="range" style={rangeFill(Math.min(value, max + 1), 0, max + 1)} aria-label={label} aria-valuetext={yrs(value)} min={0} max={max + 1} value={value >= NEVER ? max + 1 : value} onChange={(e) => { const n = Number(e.target.value); onChange(n > max ? NEVER : n); }} className="mt-1 w-full" />
     </div>
   );
 }

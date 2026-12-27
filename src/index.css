@@ -86,3 +86,14 @@
 }
 html { -webkit-tap-highlight-color: transparent; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+/* Range inputs drawn the same in light and dark, whatever the accent color */
+input[type='range'] {
+  -webkit-appearance: none; appearance: none; height: 22px; background: transparent; cursor: pointer;
+  --track: linear-gradient(to right, var(--acc, hsl(var(--primary))) var(--pct, 0%), hsl(var(--muted-foreground) / 0.3) var(--pct, 0%));
+}
+input[type='range']::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: var(--track); }
+input[type='range']::-moz-range-track { height: 6px; border-radius: 999px; background: var(--track); }
+input[type='range']::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -7px; border-radius: 999px; border: 2px solid hsl(var(--background)); background: var(--acc, hsl(var(--primary))); box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.25); }
+input[type='range']::-moz-range-thumb { width: 16px; height: 16px; border-radius: 999px; border: 2px solid hsl(var(--background)); background: var(--acc, hsl(var(--primary))); box-shadow: 0 0 0 1px hsl(var(--foreground) / 0.25); }
+input[type='range']:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; border-radius: 6px; }
